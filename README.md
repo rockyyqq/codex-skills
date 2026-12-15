@@ -19,8 +19,7 @@ method, not shared team standards.
 | `technical-analysis` | ask about a chart, a level or an indicator, or name it | Reads a listed security's price and volume history - trend, support and resistance, moving averages, momentum and volatility, chart patterns, and the arithmetic that turns an entry and a stop into a position size. States the limits before the reading: an indicator transforms past price rather than informing, and "will it hold" has no answer. Ships `analyse.py`, `valuation.py` and an OpenD probe. |
 | `wealth-advisory` | ask a planning question, or name it | Singapore-based household financial planning with support for Greater China ties and cross-border relocation: retirement and multi-currency projections, portfolio risk and mandate checks, CPF/SRS relief planning, protection and continuity review, and monthly mandate monitoring. Ships seventeen Python tools that take a JSON config and refuse to invent a missing number. |
 | `trading-advisory` | ask for the separate trading stream, or name it | Runs the household's separate trading stream: an independent, attributed note on one listed security produced with outside tools and logged before the outcome, with the decision left to the household. |
-| `qualitative-analysis` | "analyse these interviews", "code these transcripts", or name it | The analytic layer over a study's own transcripts: auditing whether the corpus is ready, writing code definitions that act as coding rules, coding with the rule frozen first, comparing overlapping codes, hunting the disconfirming case, judging saturation, and delivering findings where every claim traces to a verbatim quotation. Ships `corpus_check.py` and `extract_coded_segments.py`. |
-| `qualitative-codebook-qc` | "give me parent and grandparent codes", or name it | Builds or quality-checks a multi-level code hierarchy over a flat code list in a spreadsheet: deriving grandparent and parent codes, applying an analytic lens to select what a question actually reaches, and delivering a workbook where every coding decision carries a written reason with full screening and revision logs verified against the previous artifact. Ships `check_coding.py` and `xlsx_io.py`. |
+| `qualitative-analysis` | "analyse these interviews", "code these transcripts", "give me parent and grandparent codes", or name it | The analytic and codebook-QC layer over a study's own material. In material mode it audits corpus readiness, writes coding rules, codes, compares overlapping codes, hunts the disconfirming case, judges saturation, and delivers findings where every claim traces to a verbatim quotation. In workbook mode it derives and audits a multi-level code hierarchy, screens a flat code list through an analytic lens, and delivers a workbook with written reasons, screening and revision logs, and construct checks. Ships `corpus_check.py`, `extract_coded_segments.py`, `check_coding.py` and `xlsx_io.py`. |
 | `photo-composite-editing` | "add X to my photo", "remove Y", or name it | Edits one region of a photograph and leaves the rest of the frame untouched: capability checks before promising a result, a known-good source kept aside, exact-composite versus generative techniques, isolating the target region by connected-component labelling, tone matching, numerical boundary verification, and the Windows image-manipulation traps. |
 | `officecli` | Office file work that must be seen, or name it | A second Office toolchain for `.docx` / `.xlsx` / `.pptx`: renders per-page PNG for layout QA, reports text overflow, missing alt text and formula errors, turns mermaid into native editable shapes and LaTeX into a native equation, merges `{{key}}` templates, and drives files headlessly with structured JSON. Routes to the bundled `office-*` skills for ordinary authoring. |
 
@@ -33,10 +32,10 @@ Each skill is a folder whose name matches the `name` field in its `SKILL.md` fro
   SKILL.md              always present, carries the name and the trigger description
   agents/openai.yaml    display name, short description and default prompt for the UI
   references/           the detail files SKILL.md points to
-  scripts/              only in the eight skills that carry code
+  scripts/              only in the seven skills that carry code
 ```
 
-The eight skills that carry code:
+The seven skills that carry code:
 
 - `health-advisory/scripts/` - `vault.ps1` is the only component that touches
   ciphertext; `vault_backup.ps1` is the passphrase backup, verify and restore;
@@ -48,10 +47,9 @@ The eight skills that carry code:
 - `research/scripts/` - `check_citations.py`
 - `qualitative-analysis/scripts/` - `corpus_check.py` (inventory, extract and verify)
   and `extract_coded_segments.py`, which recovers the verbatim quotation a Word comment
-  is anchored to
-- `qualitative-codebook-qc/scripts/` - `check_coding.py` runs the artifact gates;
-  `xlsx_io.py` is a standard-library XLSX reader and writer for machines with no
-  spreadsheet library and no working pip
+  is anchored to; `check_coding.py` runs the codebook-workbook artifact gates;
+  and `xlsx_io.py` is a standard-library XLSX reader and writer for machines with
+  no spreadsheet library and no working pip
 - `technical-analysis/scripts/` - `analyse.py`, `valuation.py`, `opend_probe.py`
 - `wealth-advisory/scripts/` - `market_data.py` and `common.py` are shared by the rest;
   `portfolio_risk.py`, `plan_projection.py`, `rebalance.py`, `sg_relief.py`, `srs_drawdown.py`,

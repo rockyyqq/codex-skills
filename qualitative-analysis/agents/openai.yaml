@@ -1,3 +1,4 @@
 interface:
   display_name: "Qualitative Analysis"
-  short_description: "Analyse interview and transcript data into traceable findings"
+  short_description: "Qualitative coding, findings and codebook hierarchy QC"
+  default_prompt: "Use $qualitative-analysis to analyse these transcripts or build and quality-check this qualitative codebook."

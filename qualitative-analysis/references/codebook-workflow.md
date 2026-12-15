@@ -1,36 +1,30 @@
----
-name: qualitative-codebook-qc
-description: Build, extend or quality-check a multi-level code hierarchy over a qualitative code list held in a spreadsheet - deriving grandparent and parent codes from flat leaf codes, applying an analytic lens to select the items a question actually reaches, and delivering a workbook where every coding decision carries a written reason, a full screening log, and a revision log verified against the previous artifact. Use for "give me parent and grandparent codes", coding a subset "through the lens of X", reviewing or redoing an earlier coding pass, and any qualitative QC where the audit trail matters as much as the codes. Not for finding or appraising literature (use research), not for the analysis that produces the leaf codes in the first place - transcripts, code definitions, coding and saturation are qualitative-analysis - and not for survey or scale measurement.
----
-
-# Qualitative codebook QC
+# Codebook and workbook QC workflow
 
 Turn a flat list of qualitative codes into a hierarchy a second coder can audit.
-The value of this skill is not assigning plausible labels - it is making every
+The value of this mode is not assigning plausible labels - it is making every
 decision traceable, so a reviewer can see what was excluded and why, and can
 tell mechanism from finding.
 
-## Working with qualitative-analysis
+## Place within qualitative-analysis
 
-This skill starts from a code list that already exists. It does not decide what
+This mode starts from a code list that already exists. It does not decide what
 the codes mean against the material, and it should not be used to produce the
 leaf codes in the first place.
 
-- **`qualitative-analysis` owns the material layer** - reading transcripts and
-  study documents, auditing corpus readiness, writing code definitions and memos
-  that function as coding rules, producing analytic claims, judging saturation,
-  and testing whether a set of codes describes the data.
-- **This skill owns the spreadsheet layer** - the multi-level hierarchy, the
-  three-way screening log, the construct flag, the revision log, the workbook
-  deliverable and its XLSX mechanics.
-- **When both apply** - a full codebook review, say - run `qualitative-analysis`
-  first to freeze the rule and settle the leaf codes against the material, then
-  bring the frozen rule and the code list here. Never let the workbook's
-  structure decide the rule.
+- **Material analysis owns the source layer** - reading transcripts and study
+  documents, auditing corpus readiness, writing code definitions and memos that
+  function as coding rules, producing analytic claims, judging saturation, and
+  testing whether a set of codes describes the data.
+- **This mode owns the workbook layer** - the multi-level hierarchy, three-way
+  screening log, construct flag, revision log, workbook deliverable and XLSX
+  mechanics.
+- **When both apply** - a full codebook review, say - settle the leaf codes and
+  coding rules against the material first, then carry the frozen rule and code
+  list into this workflow. Never let the workbook's structure decide the rule.
 
-Quotation checking splits along the same line: `qualitative-analysis` verifies
-quotations against the source corpus through its quote register, while
-`scripts/check_coding.py` here verifies that the workbook's quotations match the
+Quotation checking has two inputs: the material workflow verifies quotations
+against the source corpus through its quote register, while
+`scripts/check_coding.py` verifies that the workbook's quotations match the
 source sheet it was given. Use each on its own input rather than re-implementing
 either.
 
@@ -54,7 +48,7 @@ reason is indistinguishable from an item that was missed.
 **Code the disconfirming case.** Actively look for the item that contradicts the
 emerging theme - the participant who says the content does not apply, the
 success that happened without the intervention - and give it a home in the
-framework. Unstated disconfirming evidence is the failure this skill exists to
+framework. Unstated disconfirming evidence is the failure this mode exists to
 prevent.
 
 **A revision log is a claim about an artifact.** When you revise a previous pass,

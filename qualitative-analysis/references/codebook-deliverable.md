@@ -154,7 +154,8 @@ the quote register with its verification status.
 
 That workbook is a record of this pass. It is not the hierarchy QC workbook: when
 the task is to build or audit a multi-level code hierarchy held in a spreadsheet,
-`qualitative-codebook-qc` owns that artifact and its gates.
+use the combined skill's codebook-and-workbook QC mode and its
+`references/codebook-workflow.md` procedure.
 
 ## When the team marks up the codebook
 

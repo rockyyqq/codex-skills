@@ -1,18 +1,32 @@
 ---
 name: qualitative-analysis
-description: Run the analytic layer of a qualitative study over its own transcripts and study documents - auditing whether the corpus is ready for machine-assisted work, writing code definitions and memos that function as coding rules, coding with the rule frozen before the codes, comparing overlapping codes, hunting the disconfirming case, judging saturation, and delivering findings in which every claim traces to a verbatim quotation. Use for "analyse these interviews", "what themes are in this data", "code these transcripts", "is this code saturated", "does my codebook hold up", and for checking a qualitative analysis before it is written up. Not for building or quality-checking a multi-level code hierarchy held in a spreadsheet (use qualitative-codebook-qc), not for finding or appraising literature (use research), and not for peer-reviewing a manuscript as a journal reviewer (use peer-review).
+description: Run the analytic and codebook-QC layer of a qualitative study over its own transcripts, documents and coding workbooks - auditing corpus readiness, defining and applying codes, producing traceable findings, and building or quality-checking a multi-level code hierarchy with screening, construct and revision logs. Use for "analyse these interviews", "what themes are in this data", "code these transcripts", "is this code saturated", "does my codebook hold up", "give me parent and grandparent codes", reviewing a coding hierarchy, or checking a qualitative analysis before write-up. Not for finding or appraising literature (use research), survey or scale measurement, or manuscript peer review.
 ---
 
 # Qualitative analysis
 
-The analytic layer over a study's own material: transcripts, field notes, open
-responses, and the memos that give the codes their meaning. It works on files as
-they are, and it does not require, open, or write a QDA application's project
+The analytic and codebook-QC layer over a study's own material: transcripts,
+field notes, open responses, code lists and coding workbooks. It works on files
+as they are, and it does not require, open, or write a QDA application's project
 file.
 
 The value here is not producing plausible themes. It is producing claims a
 reviewer can trace back to the data, and keeping what the data says separate
 from what you concluded about it.
+
+## Choose the mode
+
+- **Material analysis** - the corpus needs coding, definitions, analytic moves,
+  saturation judgement, quotations or claims. Use the material workflow below.
+- **Codebook and workbook QC** - a flat code list needs parent and grandparent
+  categories, an analytic-lens screen, a hierarchy audit, or a workbook with
+  screening and revision logs. Read
+  [references/codebook-workflow.md](references/codebook-workflow.md) and follow
+  the codebook mode below.
+- **Both apply** - a full codebook review or rebuild. Settle the leaf codes and
+  coding rules against the source material first. Then carry the frozen rule and
+  code list into the workbook workflow. Never let an existing spreadsheet
+  structure decide what the material means.
 
 ## Non-negotiables
 
@@ -62,7 +76,7 @@ direct identifiers out of every deliverable, and quote only what consent and the
 material's sensitivity label allow. Corpora labelled "Restricted; Sensitive
 High" carry that label for a reason, and it binds what you may print.
 
-## Workflow
+## Material analysis workflow
 
 Work in this order; the order is the safeguard.
 
@@ -110,25 +124,43 @@ generation (Friese 2024) and reconstructive interpretation (Lieder & Schäffer
 Every move produces *claims*, not prose. A move that returns only a summary of
 the material has not done its job.
 
-## Working with qualitative-codebook-qc
+## Codebook and workbook QC mode
 
-That skill owns the spreadsheet layer; this one owns the material layer. Hand
-off rather than rebuild.
+This mode starts from a flat code list or an existing coding workbook. It does
+not decide what a leaf code means against the transcript; that is material work.
+It owns the hierarchy, lens screening, workbook audit trail and XLSX mechanics.
 
-- **Use `qualitative-codebook-qc`** when the task is to build, extend or
-  quality-check a multi-level code hierarchy held in a workbook, to screen a flat
-  code list through an analytic lens, or to produce a screening log, a construct
-  flag, a revision log and the XLSX mechanics around them. Its gates and its
-  `scripts/check_coding.py` are the authority there - do not re-implement them
-  here.
-- **Use this skill** for anything upstream or downstream of the workbook:
-  reading transcripts, auditing corpus readiness, writing code definitions,
-  producing analytic claims, judging saturation, and testing whether a set of
-  codes actually describes the material.
-- **When both apply** - a full codebook review, say - run this skill first to
-  freeze the rule and settle the leaf codes against the material, then hand the
-  frozen rule and the code list to `qualitative-codebook-qc` for the hierarchy
-  and its audit trail. Never let the workbook's structure decide the rule.
+Read `references/codebook-workflow.md` for the full procedure. The mode's
+load-bearing rules are:
+
+1. **Read the whole list as data.** The leaf code and its quotation are the unit.
+   Record the source count as the denominator before screening. Preserve source
+   columns, leaf-code text and quotations byte-identical; add columns rather than
+   rewriting the input.
+2. **Freeze the lens rule before grouping.** State inclusion, exclusion and the
+   boundary most likely to be confused. Give every item exactly one decision:
+   Include, Borderline or Exclude, with a specific reason. Borderline items stay
+   in the screening queue and never enter the coded sheet silently.
+3. **Build the hierarchy for meaning.** Grandparent is the top domain, parent is
+   a category within it, and grandchild is the existing leaf code. Stable coded
+   prefixes (`1 Name`, `1.2 Name`) make nesting checkable. One-member parents are
+   allowed when the distinction is real.
+4. **Keep constructs separate.** If enactment, mechanism, intention or another
+   distinction matters, carry a machine-checkable flag on every row and assert
+   that the excluded stratum never carries it.
+5. **Verify against the previous file.** A revision log records before, after,
+   change type and reason. Rebuild the old decision map from the prior artifact
+   and fail if any change is missing from the log. Never narrate the old version
+   from memory.
+6. **Verify the delivered workbook mechanically.** Run
+   `scripts/check_coding.py`; follow `references/xlsx-mechanics.md`; re-read the
+   saved file and, where available, open it in the target application. A green
+   check proves consistency, not that the coding judgement is right.
+
+The workbook deliverable carries only the sheets that do work: **Coded items**,
+**Analytic frame**, **Framework**, **Screening log** and, for a revision,
+**Revision log**. The exact fields, gate definitions, workbook layout and
+verification commands are in the codebook references listed below.
 
 ## Deliverables
 
@@ -146,6 +178,9 @@ where they are.
   quotation and location, with disconfirming evidence in its own section.
 - **Quote register** - a TSV of every quotation used, with source document and
   location, machine-verified against the corpus.
+- **Auditable codebook QC workbook** - in codebook mode, the coded items,
+  frozen frame, grandparent/parent framework, complete screening log, optional
+  construct flag and revision log, verified by `scripts/check_coding.py`.
 
 Leave the source files untouched. Deliver alongside, never over.
 
@@ -198,6 +233,10 @@ three.
 - A pass that revises an earlier one has its revision log verified against the
   previous *file*, not against memory.
 
+In codebook mode, the workbook gates in `references/codebook-workflow.md` and
+`references/audit-trail-and-verification.md` are mandatory.
+`scripts/check_coding.py` implements them.
+
 ## What verification cannot do
 
 These gates prove the deliverable is internally consistent and faithful to the
@@ -216,10 +255,18 @@ false comfort.
   failure mode, attribution.
 - `references/claims-and-audit-trail.md` - the claim ladder, source references
   and locations, the quote register, coverage and counts, masking, revision logs
-  against a prior artifact, and the handoff boundary to the workbook skill.
+  against a prior artifact, and the handoff into workbook construction.
 - `references/codebook-deliverable.md` - the codebook document: the fields each
   entry carries, the front section, the appendices that make it checkable, and
   how to build and render it.
+- `references/codebook-workflow.md` - the full codebook and workbook QC mode:
+  levels, frozen screening, three-way decisions, deliverable sheets and gates.
+- `references/hierarchy-and-screening.md` - hierarchy design, the analytic
+  question, unit of analysis and disconfirming-case placement.
+- `references/audit-trail-and-verification.md` - screening and revision logs,
+  quote fidelity, construct exclusivity and coverage assertions.
+- `references/xlsx-mechanics.md` - the standard-library XLSX reader and writer,
+  cloud-placeholder handling and target-application verification.
 
 ## Scripts
 
@@ -250,3 +297,17 @@ and duplicate labels, and it writes spans in the escaping the register expects.
 python scripts/extract_coded_segments.py --corpus transcripts \
   --doc P03:ACT03:ACT03_QC_Qi.docx --out segments.tsv --json
 ```
+
+`scripts/check_coding.py` and `scripts/xlsx_io.py` implement codebook mode:
+
+```
+python scripts/check_coding.py --source codes.xlsx --deliverable coded.xlsx
+```
+
+Standard library only. `xlsx_io.py` reads inline and shared strings and writes a
+multi-sheet workbook with frozen headers and autofilter. `check_coding.py`
+checks screening coverage, membership in both directions, nesting, counts,
+byte-identical quotations and leaf codes, construct-flag exclusivity, revision
+completeness and the analytic question. Follow `references/xlsx-mechanics.md`
+and open the resulting workbook in its target application as the final
+compatibility check.

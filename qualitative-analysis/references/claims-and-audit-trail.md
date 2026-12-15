@@ -242,9 +242,9 @@ If the previous file cannot be opened, say so plainly and verify against a copy
 you can demonstrate is the same artifact. Never narrate what the old version
 said from memory and present it as verified.
 
-When the earlier artifact is a workbook, `qualitative-codebook-qc` owns this
-discipline in its own form, including its verification script. Use its gates for
-the workbook rather than re-deriving them here.
+When the earlier artifact is a workbook, the codebook-and-workbook QC mode owns
+this discipline in its own form, including `scripts/check_coding.py`. Use those
+gates for the workbook rather than re-deriving them here.
 
 ## Confidentiality sweep
 

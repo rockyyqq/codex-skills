@@ -127,8 +127,8 @@ Read meaning, not keywords. Keep empirical statement, interpretation and coding
 decision visibly distinct - collapsed together, the comparison cannot be
 appealed.
 
-**Output:** a comparison report whose classifications and criteria can be handed
-to `qualitative-codebook-qc` to carry into the codebook.
+**Output:** a comparison report whose classifications and criteria can be carried
+into the codebook-and-workbook QC mode.
 
 **Source:** adapted from QualCoder's code-comparison prompt (QualCoder 4.0,
 LGPLv3).
