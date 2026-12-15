@@ -1,11 +1,6 @@
----
-name: technical-analysis
-description: Read a listed security's price and volume history - trend, support and resistance, moving averages, momentum and volatility indicators, chart patterns, and the risk arithmetic that converts an entry and a stop into a position size. Use when the request is about a specific chart, what an indicator is saying, where a level sits, or how to size a position. Not for household portfolio construction, allocation or mandate checks (use wealth-advisory), and not for appraising evidence or verifying citations (use research).
----
+# Price-only technical analysis workflow
 
-# Technical Analysis
-
-Read the chart, then say what it does and does not support. The failure mode this skill
+Read the chart, then say what it does and does not support. The failure mode this mode
 exists to prevent is technical analysis presented as forecasting - a pattern named with
 confidence and a direction implied, when all that has been established is where the price
 has been.
@@ -68,13 +63,13 @@ when it crosses the 50-day" - the honest answer is that the rule needs testing o
 out of sample before it is believed, and that a rule which worked on one market in one
 period is a hypothesis.
 
-**Sizing does not travel into a plan.** This skill's position-sizing arithmetic belongs to
+**Sizing does not travel into a plan.** This mode's position-sizing arithmetic belongs to
 a trading decision, and it needs an account and a risk figure to mean anything. When a
 reading is used inside a household plan - the `wealth-advisory` skill - the reading travels
 and the sizing does not: a planning deliverable carries no entry, stop, target or share
 count, and the household's agreed mandate and limits prevail over anything read off a chart.
-The data layer is the shared part: `references/data-sources.md` is the catalogue both skills
-fetch from.
+The data layer is shared: `references/data-sources.md` is the catalogue this mode and
+`wealth-advisory` fetch from.
 
 ## Scripts
 

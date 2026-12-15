@@ -128,7 +128,7 @@ def main() -> int:
     lines.append("## What this does not do")
     lines.append("")
     lines.append("It does not say whether to buy, hold or sell. It does not read "
-                 "the price history - that belongs to technical-analysis. It "
+                 "the price history - that belongs to this skill's technical mode. It "
                  "does not size a position. Peers must be supplied, because a "
                  "multiple quoted from memory is not evidence.")
     report = "\n".join(lines) + "\n"

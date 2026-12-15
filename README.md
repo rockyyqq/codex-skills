@@ -9,14 +9,13 @@ method, not shared team standards.
 |---|---|---|
 | `health-advisory` | ask a health question, or name it | Answers household health questions from dated, graded sources and keeps a family health record: an emergency gate that runs before anything else, a source ledger that fails closed on a stale source, a DPAPI-encrypted vault that scripts read and the agent cannot print, a periodic review that reports OK / DUE / CANNOT JUDGE, specialty lenses for preparing an appointment, and a passphrase backup that proves itself by restoring. Information and preparation only: never diagnosis, dosing, triage or prognosis. |
 | `evidence-first-app-maintenance` | automatic when keeping an existing app working, or name it | Holds the evidence loop for work on something that already exists: know the state before touching it, make the slice small enough to prove it, prove the checks can fail, read the built artefact back rather than trusting the build log, and leave a page the next session can act on. Defers to `test-driven-development` for a new test, `verification-before-completion` before claiming done, and `systematic-debugging` when a cause is unclear. |
-| `investment-review` | "is X worth holding", "should I buy X", "would you change your answer on X", or name it | Reviews one investment end to end: what the instrument is, what the case claims, whether the claim is checkable, whether it addresses the price, what the price history shows, how the valuation compares with the alternative, and whether the household already owns the exposure. The case reading and the price reading are reported in separate sections and never combined into a verdict - where they disagree, the disagreement is the finding. Ships `appraise.py`. |
+| `investment-review` | "is X worth holding", "should I buy X", "what does this chart say", or name it | Reviews one investment end to end: what the instrument is, what the case claims, whether the claim is checkable, how valuation compares with the alternative, and whether the household already owns the exposure. Its price-only technical mode reads trend, support and resistance, volume, indicators, chart patterns and risk arithmetic, including position sizing only with account and risk inputs. Full reviews keep the case and price readings separate and never combine them into a verdict. Ships `appraise.py`, `analyse.py`, `valuation.py` and `opend_probe.py`. |
 | `poster-review` | automatic on poster work, or name it | Standing requirements for conference, scientific and competition posters: PowerPoint output built from native objects, section order (Background, Methods, Participants, Results, Discussion), prose-versus-bullets rules, chart and data checks, event compliance, and independent verification of the finished deck. |
 | `journal-editor` | ask what you would decide on a manuscript, or name it | Editor-side judgment for health and mental-health submissions: an independent accept/minor/major/reject recommendation, reconciliation of reviewer conflict and arithmetic evidence, proportionate decision letters, appeal assessment, and revision continuity across versions. Distinguishes reviewer-raised from editor-raised concerns and requires genuine resolution rather than cosmetic relabelling. |
 | `reproducing-charts-from-images` | "make me this same graph", or name it | Rebuilds a chart from a reference image by measuring pixels rather than reading values off the axis, then recovers the design from the same image. Keeps one row order and one data source across the figure, the workbook and the table, and hands the recovered values to an independent verifier with the author's own numbers withheld. Ships `digitize_chart.py`. |
 | `research` | ask for a literature review, an evidence table or a citation check, or name it | Sources, appraises and cites evidence for health and mental health services research: framing a searchable question, logging a reproducible search, screening and extracting into evidence tables, appraising design and independence, reading or running a meta-analysis, checking a measure before comparing scores, and formatting references to the journal's style. Ships `check_citations.py`. |
 | `reverse-engineer-anything` | reverse-engineer or inspect a shipped artifact, or name it | Snapshot of the REA workflow for native, managed, Electron/JavaScript, packaged, firmware, and browser targets. Routes each artifact type to the appropriate evidence-producing tool and keeps observations, inferences, coverage limits, and unknowns separate. Kept as a third-party skill snapshot rather than authored here. |
 | `role-split` | `$role-split` | Splits a task into independent roles - builder plus at least one verifier who falsifies the result against a source the author did not write - and adds a design reviewer for visual work. Tiers: `$role-split no split` (one self-check pass), `$role-split simple` (2 roles), `$role-split complex` (up to 4). For high-stakes, externally presented work. |
-| `technical-analysis` | ask about a chart, a level or an indicator, or name it | Reads a listed security's price and volume history - trend, support and resistance, moving averages, momentum and volatility, chart patterns, and the arithmetic that turns an entry and a stop into a position size. States the limits before the reading: an indicator transforms past price rather than informing, and "will it hold" has no answer. Ships `analyse.py`, `valuation.py` and an OpenD probe. |
 | `wealth-advisory` | ask a planning question, or name it | Singapore-based household financial planning with support for Greater China ties and cross-border relocation: retirement and multi-currency projections, portfolio risk and mandate checks, CPF/SRS relief planning, protection and continuity review, and monthly mandate monitoring. Ships seventeen Python tools that take a JSON config and refuse to invent a missing number. |
 | `trading-advisory` | ask for the separate trading stream, or name it | Runs the household's separate trading stream: an independent, attributed note on one listed security produced with outside tools and logged before the outcome, with the decision left to the household. |
 | `qualitative-analysis` | "analyse these interviews", "code these transcripts", "give me parent and grandparent codes", or name it | The analytic and codebook-QC layer over a study's own material. In material mode it audits corpus readiness, writes coding rules, codes, compares overlapping codes, hunts the disconfirming case, judges saturation, and delivers findings where every claim traces to a verbatim quotation. In workbook mode it derives and audits a multi-level code hierarchy, screens a flat code list through an analytic lens, and delivers a workbook with written reasons, screening and revision logs, and construct checks. Ships `corpus_check.py`, `extract_coded_segments.py`, `check_coding.py` and `xlsx_io.py`. |
@@ -32,17 +31,18 @@ Each skill is a folder whose name matches the `name` field in its `SKILL.md` fro
   SKILL.md              always present, carries the name and the trigger description
   agents/openai.yaml    display name, short description and default prompt for the UI
   references/           the detail files SKILL.md points to
-  scripts/              only in the seven skills that carry code
+  scripts/              only in the six skills that carry code
 ```
 
-The seven skills that carry code:
+The six skills that carry code:
 
 - `health-advisory/scripts/` - `vault.ps1` is the only component that touches
   ciphertext; `vault_backup.ps1` is the passphrase backup, verify and restore;
   `validate_record.ps1`, `record_view.ps1`, `record_gaps.ps1` and `due_report.ps1`
   read the vault; `check_sources.py`, `build_query.py` and `validate_report.py`
   never touch it
-- `investment-review/scripts/` - `appraise.py`
+- `investment-review/scripts/` - `appraise.py` builds claim and valuation spreads;
+  `analyse.py`, `valuation.py` and `opend_probe.py` implement the technical mode
 - `reproducing-charts-from-images/scripts/` - `digitize_chart.py`
 - `research/scripts/` - `check_citations.py`
 - `qualitative-analysis/scripts/` - `corpus_check.py` (inventory, extract and verify)
@@ -50,7 +50,6 @@ The seven skills that carry code:
   is anchored to; `check_coding.py` runs the codebook-workbook artifact gates;
   and `xlsx_io.py` is a standard-library XLSX reader and writer for machines with
   no spreadsheet library and no working pip
-- `technical-analysis/scripts/` - `analyse.py`, `valuation.py`, `opend_probe.py`
 - `wealth-advisory/scripts/` - `market_data.py` and `common.py` are shared by the rest;
   `portfolio_risk.py`, `plan_projection.py`, `rebalance.py`, `sg_relief.py`, `srs_drawdown.py`,
   `insurance_compare.py`, `insurance_needs.py`, `refresh_prices.py`, `check_mandate.py`,

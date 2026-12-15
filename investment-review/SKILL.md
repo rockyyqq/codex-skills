@@ -1,6 +1,6 @@
 ---
 name: investment-review
-description: Review one investment end to end - what it is, what the case claims, whether the claim is checkable, whether it addresses the price, what the price history shows, how the valuation compares with the alternatives, and whether the household already owns it. Use for "is X worth holding", "should I buy X", "how about X", "would you change your answer on X". Covers shares, indices, funds, ETFs, deposits, bonds and leveraged products. Not for portfolio construction or allocation (use wealth-advisory), not for appraising research evidence (use research), and not for a pure chart question with no claim attached (use technical-analysis).
+description: Review one investment end to end or read a listed security's price history on its own. The investment-review mode tests the claim, checkability, valuation, alternatives and existing ownership; the price-only technical mode reads trend, levels, indicators, volume and risk arithmetic, including position sizing only when account and risk inputs are supplied. Use for "is X worth holding", "should I buy X", "what does this chart say", "where are support and resistance", or "how should I size this position". Covers shares, indices, funds, ETFs, deposits, bonds and leveraged products. Not for portfolio construction or allocation (use wealth-advisory), the separate TradingAgents stream (use trading-advisory), or appraising research evidence (use research).
 ---
 
 # Investment Review
@@ -9,7 +9,22 @@ Review one investment. Output is a single document: what the instrument is, what
 the case for it claims, what the price history shows, what it is worth against
 the alternatives, and whether the household already owns it.
 
-The review ends by handing the decision to the plan. It does not make it.
+The skill has two modes:
+
+- **Investment-review mode** - a claim or holding decision needs an end-to-end
+  instrument, claim, price, valuation and ownership review.
+- **Price-only technical mode** - the question is only what price and volume
+  history show on a declared timeframe, or how a level, stop and account risk
+  translate into a position size. Read
+  `references/technical-analysis-workflow.md` before using this mode.
+
+Choose by the question. A pure chart or level question uses the technical mode.
+A claim or ownership question uses the full review mode, which still includes a
+price reading but reports it separately. Do not turn a technical reading into a
+thesis about value, and do not turn a thesis into evidence about price.
+
+In investment-review mode, the review ends by handing the decision to the plan.
+It does not make it.
 
 ## The rule that holds this together
 
@@ -48,9 +63,9 @@ argument, and the missing half decides the return.
 argued for both doubled profit *and* a transition to low-capex maturity. Those
 cannot both pay you.
 
-**5. The price reading.** Delegate to the `technical-analysis` skill. Report its
-output unmodified, under its own heading, with its timeframe and its
-adjusted/unadjusted basis stated.
+**5. The price reading.** Use this skill's price-only technical mode and
+`scripts/analyse.py`. Report its output unmodified, under its own heading, with
+its timeframe and adjusted/unadjusted basis stated.
 
 **6. Valuation against the alternative.** Earnings yield against the hurdle
 rate; the multiple against peers. Read `references/valuation-spreads.md`.
@@ -74,7 +89,7 @@ this review forbids - and a headline number travels without its caveats.
 | **Claim as stated** | Whose, or "none" |
 | **Claim testability** | Checkable / Partly / Unfalsifiable |
 | **Evidence verified** | n of 8 sections checked against source |
-| **Price reading** | One line, from technical-analysis, unmodified |
+| **Price reading** | One line, from the technical mode, unmodified |
 | **Valuation spread** | vs the hurdle rate, with the hurdle named |
 | **Already owned** | Yes/No, with the fund and rank |
 | **Action** | None indicated / Available / Blocked by rule |
@@ -119,33 +134,73 @@ evidence.
 forums serve none to a logged-out browser - say the date is missing rather than
 inferring one.
 
-**Sizing does not travel.** No entry, stop, target, share count or position
-size. Those belong to a trading decision and need an account and a risk figure.
+**Sizing is mode-specific.** In investment-review mode, no entry, stop, target,
+share count or position size appears in the review. The price-only technical
+mode may calculate a size only when the request supplies the account size and
+risk per trade. It never enters a plan or overrides the household's mandate.
 
 **Say CANNOT JUDGE when it applies.** No claim, no reachable data, no
 statements - say so plainly rather than assembling a thin review that looks
 complete.
 
-## Boundaries
+## Price-only technical mode
 
-| Skill | Question |
+Read the chart, then say what it does and does not support. This mode describes
+the distribution of past prices; it does not forecast what price will do next.
+The full procedure is in `references/technical-analysis-workflow.md`.
+
+1. **Start with real, attributed data.** Never analyse from a remembered price.
+   Name the provider and as-of date. Use `scripts/analyse.py` for daily history
+   and `references/data-sources.md` when a source fails or a fallback is needed.
+2. **Establish structure before indicators.** Declare the timeframe, trend,
+   relevant support and resistance, and volume confirmation. Read
+   `references/chart-reading.md`.
+3. **Choose only indicators that answer the question.** Read
+   `references/indicators.md`. A moving average, RSI and MACD are
+   transformations of the same price series; agreement among them is not
+   independent confirmation.
+4. **Size only on request and only with complete inputs.** If the output
+   includes an actionable entry and stop, follow `references/risk-and-sizing.md`
+   and require the account size and risk per trade. No position size without
+   both.
+5. **Name the invalidation.** State the price or level at which the reading is
+   wrong. "Where is support" has an answer; "will it hold" does not.
+
+Technical-mode non-negotiables: declare the timeframe and adjustment basis;
+separate observation from prediction; state that pattern identification is
+partly retrospective; never treat a win rate as an edge without payoff; never
+claim a strategy works without an out-of-sample record; and never let a price
+reading override a plan's agreed limits.
+
+## Boundaries and routing
+
+| Request | Mode or skill |
 |---|---|
-| `investment-review` | Is this investment, or this claim about it, sound? |
-| `technical-analysis` | What does the price history show, with no claim attached? |
-| `wealth-advisory` | Does it belong in this plan, and at what size? |
+| Is this investment, or a claim about it, sound? | `investment-review`, full review mode |
+| What does the price history show, with no claim attached? | `investment-review`, price-only technical mode |
+| Does it belong in this plan, and at what allocation? | `wealth-advisory` |
+| What does the separate outside-tool trading stream say? | `trading-advisory` |
 
 Do not put a price reading into the plan's language of limits and targets. A
 trend is an observation; the agreed mandate prevails over it.
 
 ## Scripts
 
-`scripts/appraise.py` builds the spread table - earnings yield and dividend
-yield against the hurdle rate, and against a peer set - and runs the look-through
-against the household's holdings file. It records the claim so a later review
-can check whether the prediction came true.
+`scripts/appraise.py` supports full review mode: it builds the spread table -
+earnings yield and dividend yield against the hurdle rate, and against a peer
+set - and runs the look-through against the household's holdings file. It
+records the claim so a later review can check whether the prediction came true.
 
-The price reading comes from `technical-analysis/scripts/analyse.py`. **Do not
-reimplement it here.** Two copies of an indicator set drift apart.
+`scripts/analyse.py` is the technical-mode price reader. It fetches daily OHLCV
+and reports trend, moving averages, RSI, MACD, ATR, Bollinger position, volume
+against its average, and recent swing levels. It does not rank, score or
+recommend.
+
+`scripts/valuation.py` reads official price-earnings and dividend-yield figures
+for China index codes from the China Securities Index Company and converts P/E
+to earnings yield. `scripts/opend_probe.py` checks whether a broker OpenD gateway
+is reachable and reads a snapshot or daily bars when it is. Both follow the
+source and failure rules in `references/data-sources.md`.
 
 ## References
 
@@ -156,4 +211,14 @@ reimplement it here.** Two copies of an indicator set drift apart.
 - `references/valuation-spreads.md` - earnings yield, dividend yield, the hurdle
   rate, and what a spread over cash means.
 - `references/sources.md` - what each data source covers, what it fails on, and
-  the traps found by using them.
+  the traps found by using them in claim and ownership review.
+- `references/technical-analysis-workflow.md` - the full price-only technical
+  mode: limits, data, structure, indicators, risk and deliverables.
+- `references/chart-reading.md` - trend, support and resistance, volume
+  confirmation, chart patterns and multiple timeframes.
+- `references/indicators.md` - the standard indicator set and common
+  misreadings.
+- `references/risk-and-sizing.md` - stops, R multiples, expectancy, position
+  sizing and why hit rate alone is insufficient.
+- `references/data-sources.md` - free price-history and valuation sources, what
+  each covers, and how to distinguish a failed fetch from a quiet market.

@@ -156,7 +156,7 @@ def main() -> int:
         "reporting_currency": reporting,
         "source": (
             "Provider chain per symbol, recorded on each quote. Daily closes, not intraday. "
-            "Source catalogue: technical-analysis skill, references/data-sources.md."
+            "Source catalogue: investment-review skill, price-only technical mode, references/data-sources.md."
         ),
         "max_age_trading_days": args.max_age_trading_days,
         "quotes": quotes,

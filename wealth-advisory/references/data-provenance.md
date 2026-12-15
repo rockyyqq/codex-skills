@@ -54,7 +54,7 @@ CANNOT JUDGE instead of PASS.
 ## Where the fetching rules live
 
 Which free sources work, what each covers, how they fail and what they do not
-provide is maintained by the **`technical-analysis` skill** in
+provide is maintained by **`investment-review` in its price-only technical mode** in
 `references/data-sources.md`: Yahoo's chart API and its throttling, Eastmoney for
 Hong Kong and mainland names, the Eastmoney fund API for Chinese unit trusts, and
 the index valuation file. That file is the catalogue; it is not duplicated here,

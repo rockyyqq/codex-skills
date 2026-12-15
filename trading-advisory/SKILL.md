@@ -1,6 +1,6 @@
 ---
 name: trading-advisory
-description: Run the household's separate trading stream - use outside tools to produce an independent, attributed, reviewable note on a specific listed security, log the call before the outcome, and leave the decision with the household. Use when the household asks for the separate trading stream, a TradingAgents run, or an independent read on a named ticker outside the plan. Not for plan questions, mandate checks or allocation (use wealth-advisory), not for a price-only question (use technical-analysis), and not for whether a name belongs in the plan (use investment-review).
+description: Run the household's separate trading stream - use outside tools to produce an independent, attributed, reviewable note on a specific listed security, log the call before the outcome, and leave the decision with the household. Use when the household asks for the separate trading stream, a TradingAgents run, or an independent read on a named ticker outside the plan. Not for plan questions, mandate checks or allocation (use wealth-advisory), not for a price-only question (use investment-review's technical mode), and not for whether a name belongs in a claim or holding review (use investment-review).
 ---
 
 # Trading Advisory
@@ -16,8 +16,8 @@ It is not a plan activity, and it does not inherit the plan's rules. Those still
 | Skill | The question it answers |
 |---|---|
 | `wealth-advisory` | Does this belong in the plan, and at what size? |
-| `investment-review` | Is this investment, or this claim about it, sound? |
-| `technical-analysis` | What does the price history show, with no claim attached? |
+| `investment-review` — full review | Is this investment, or this claim about it, sound? |
+| `investment-review` — technical mode | What does the price history show, with no claim attached? |
 | **`trading-advisory`** | **What do outside tools say about this name, and what exactly would I be betting on?** |
 
 If the request is really a plan question, it belongs to `wealth-advisory`. If it is one security
@@ -65,7 +65,7 @@ piece of evidence, not two.
 | **Run** | Tool, version, model, analysis date, and that the run was one sample |
 | **What the tool said** | Its rating, quoted, attributed, with the date |
 | **The case** | What is being claimed, by whom, and whether it is checkable |
-| **Price reading** | From technical-analysis, unmodified, with timeframe and adjustment basis |
+| **Price reading** | From `investment-review` technical mode, unmodified, with timeframe and adjustment basis |
 | **Valuation** | Against a named hurdle rate, not a bare multiple |
 | **Already owned** | Look-through, with the fund and the weight |
 | **What would invalidate it** | The price, level or fact at which the reading is wrong |

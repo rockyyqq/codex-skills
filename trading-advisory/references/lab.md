@@ -46,8 +46,8 @@ Optional: `FRED_API_KEY` for macro series, `ALPHA_VANTAGE_API_KEY` for a second 
 `SEC_EDGAR_USER_AGENT` so the SEC can reach the household rather than the project.
 
 **Where the data comes from.** Yahoo Finance for prices and for non-US statements, SEC EDGAR for US
-filings, FRED for macro, StockTwits and Reddit for sentiment. This is the same free-data layer the
-`technical-analysis` skill already documents - the tool is not distinctive in what it fetches, only
+filings, FRED for macro, StockTwits and Reddit for sentiment. This is the same free-data layer
+`investment-review` in its price-only technical mode already documents - the tool is not distinctive in what it fetches, only
 in what it does with it. Hong Kong (`.HK`) and mainland (`.SS`, `.SZ`) tickers are supported.
 
 ## Running a job

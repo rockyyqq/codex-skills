@@ -99,7 +99,7 @@ exchange's own series.
 
 **When it is worth the setup.** It is a steadier feed than the scraped sources for Hong
 Kong and mainland names, and it can read the household's own positions rather than having
-them retyped from screenshots. For daily-bar readings of the kind this skill produces it
+them retyped from screenshots. For daily-bar readings of the kind this mode produces it
 adds nothing over the free sources - those update once a day.
 
 ### Verified working, 12 September 2026
@@ -185,7 +185,7 @@ connections in one session, and its `push2` host blocks this address outright.
 **A failure must raise; it is never a zero.** Its integration notes record that a missing
 file at the Shenzhen exchange returned a headers-only table, and that the implementation
 raises rather than reading that as "every instrument has zero margin trading". The same rule
-applies to every fetch in this skill: an empty result is something to report, not a zero to
+applies to every fetch in this mode: an empty result is something to report, not a zero to
 compute with.
 
 **Distinguish the request date from the data date.** Its verification table carries both,

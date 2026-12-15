@@ -5,7 +5,8 @@ Every script in this skill that needs a quote imports from here, so a retry rule
 a throttle rule and a fallback provider are implemented once rather than per script.
 
 The catalogue of which sources work, what each covers and what each does not is
-maintained by the `technical-analysis` skill in `references/data-sources.md`. This
+maintained by `investment-review` in its price-only technical mode, in
+`references/data-sources.md`. This
 module implements the parts of that catalogue this skill depends on, and records
 which provider actually answered, at what granularity and on what adjustment basis.
 
@@ -353,7 +354,7 @@ def fetch_fx(base: str, quote: str) -> dict:
 
 def render(quotes: list[dict], fx: list[dict]) -> str:
     lines = ["# Market data pull", "", "Pulled {}. Source rules: see the data-sources catalogue in the "
-             "technical-analysis skill; freshness limits: references/data-provenance.md.".format(stamp_line())]
+             "investment-review skill's technical mode; freshness limits: references/data-provenance.md.".format(stamp_line())]
     lines.append("")
     if quotes:
         lines.append("| Symbol | Close | Ccy | Quote date | Age (trading days) | Provider | Basis | Exchange / session |")
