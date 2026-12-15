@@ -1,0 +1,4 @@
+interface:
+  display_name: "Journal Editor"
+  short_description: "Evidence-bounded decisions, reviews, and appeals"
+  default_prompt: "Use $journal-editor to assess this manuscript, synthesize the reviewer reports, and recommend a defensible decision."

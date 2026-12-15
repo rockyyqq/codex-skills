@@ -1,4 +1,4 @@
 interface:
   display_name: "Investment Review"
   short_description: "Review one investment: case, price, valuation, ownership"
-  default_prompt: "Review this investment: what is it, what does the case claim, is the claim checkable, what does the price history show, and how does the valuation compare with the alternatives?"
+  default_prompt: "Use $investment-review to assess this investment: what it is, what the case claims, whether the claim is checkable, what the price history shows, and how the valuation compares with the alternatives."

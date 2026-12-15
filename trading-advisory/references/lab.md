@@ -4,24 +4,27 @@ Everything here is outside the family plan. Nothing in this file is a plan input
 
 ## Where it lives
 
+The lab is a separate workspace, not part of this skill repository or the family
+plan. Set `$env:TRADINGLAB_ROOT` to its location before running a job. Do not
+put a machine-specific path in the skill.
+
 | Item | Path |
 |---|---|
-| Lab root | `D:\OneDrive\1 YUAN QI\1.1 Personal\4 AI-assistant\TradingLab\` |
-| Tool source | `TradingLab\TradingAgents\` - shallow clone of `TauricResearch/TradingAgents`, Apache-2.0 |
-| Runs and reports | `TradingLab\runs\` - where the household reads output |
-| Run log and the wall | `TradingLab\README.md` |
+| Lab root | `$env:TRADINGLAB_ROOT` |
+| Tool source | `$env:TRADINGLAB_ROOT\TradingAgents\` - shallow clone of `TauricResearch/TradingAgents`, Apache-2.0 |
+| Runs and reports | `$env:TRADINGLAB_ROOT\runs\` - where the household reads output |
+| Run log and the wall | `$env:TRADINGLAB_ROOT\README.md` |
 | Python environment | `%LOCALAPPDATA%\tradinglab\venv\` - deliberately outside OneDrive, because a synced virtual environment wastes bandwidth and can corrupt itself |
 
-The lab root is a sibling of `1 Family Plan`, not a subfolder of it. Keep it that way; the whole
-arrangement depends on the two being separate things.
+Keep the lab root outside the plan workspace. The separation is what prevents
+stream output from becoming a plan input.
 
-## State as installed
+## State of an installation
 
-- `tradingagents` **0.5.2**, installed from the cloned source on 2 October 2026.
-- Python **3.13.1** in the lab venv, created 2 October 2026.
-- **No end-to-end run has been made yet**, because no language-model key has been supplied. The
-  install succeeded; the pipeline is unverified. Say so in any note produced before the first
-  successful run.
+Record the installed `tradingagents` version, Python version, installation date,
+and provider/model used for each run. Until an end-to-end run has succeeded on
+that installation, call the pipeline unverified. An installation record is not
+evidence that analysis works.
 
 ## What a run needs
 
@@ -52,7 +55,9 @@ in what it does with it. Hong Kong (`.HK`) and mainland (`.SS`, `.SZ`) tickers a
 Point output at the lab so runs stay together:
 
 ```powershell
-$env:TRADINGAGENTS_DATA_DIR = 'D:\OneDrive\1 YUAN QI\1.1 Personal\4 AI-assistant\TradingLab\runs'
+$labRoot = $env:TRADINGLAB_ROOT
+if (-not $labRoot) { throw 'Set TRADINGLAB_ROOT to the TradingLab workspace before running.' }
+$env:TRADINGAGENTS_DATA_DIR = Join-Path $labRoot 'runs'
 ```
 
 Then either the interactive CLI (`tradingagents`, from the lab venv) or, for something repeatable, a

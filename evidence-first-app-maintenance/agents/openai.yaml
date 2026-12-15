@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence-First App Maintenance"
+  short_description: "Artifact-first maintenance for existing apps"
+  default_prompt: "Use $evidence-first-app-maintenance to verify this existing app against its artifacts and make the smallest change that can be proven."

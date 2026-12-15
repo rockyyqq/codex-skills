@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Vault root: `C:\Users\yuanq\Desktop\chatgpt folder\health-vault`, overridable via `$env:HEALTH_VAULT_ROOT`
+- Vault root: `%USERPROFILE%\health-vault` by default, overridable via `$env:HEALTH_VAULT_ROOT`
 - No new software may be installed on this machine
 - Python tests are plain `assert` scripts run directly; there is no pytest
 - **Scripts emit derived values, never record content.** A script that prints a medication name is a defect
@@ -166,7 +166,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:VaultRoot = if ($env:HEALTH_VAULT_ROOT) { $env:HEALTH_VAULT_ROOT }
-                    else { 'C:\Users\yuanq\Desktop\chatgpt folder\health-vault' }
+                    else { Join-Path ([Environment]::GetFolderPath('UserProfile')) 'health-vault' }
 $script:BoundaryFile = Join-Path $PSScriptRoot '..\references\boundary-and-privacy.md'
 $script:RecordFile   = Join-Path $script:VaultRoot 'records\household_health.json'
 
@@ -263,7 +263,7 @@ Expected: `Unknown command 'read'`, exit 2. There is no command that prints cont
 
 Write a record, then read the raw file from a sandboxed shell and confirm it is not JSON.
 
-Run (sandboxed): `Get-Content -LiteralPath "C:\Users\yuanq\Desktop\chatgpt folder\health-vault\records\household_health.json" -Raw`
+Run (sandboxed): `Get-Content -LiteralPath "$env:USERPROFILE\health-vault\records\household_health.json" -Raw`
 Expected: a Base64 blob that does not parse as JSON. If readable JSON appears, DPAPI is not being applied — stop and fix this task before continuing.
 
 - [ ] **Step 8: Commit**

@@ -14,7 +14,9 @@ Size the cover against what the family would actually need, not a rule of thumb:
 - A margin for the survivor's changed working pattern
 - **Minus** existing cover, CPF savings available, and any survivor benefits
 
-In a household where one spouse is a Singapore citizen and the other a permanent resident, the CPF position differs between them. Do not assume one calculation covers both lives; run it separately for each.
+Citizenship and residency status can create different CPF positions within one
+household. Do not assume one calculation covers both lives; establish each
+person's position and run the protection need separately.
 
 ### 2. Income stops but the person lives - disability
 
@@ -45,23 +47,39 @@ Only after these five does portfolio risk become the main question.
 
 Anything involving wills, trusts, guardianship, or citizenship has consequences that do not reverse. Take it to a lawyer who works with cross-border families rather than drafting it from a template.
 
-## This household's specific wrinkles
+## Cross-border scenarios to check
 
-The family described in this plan has a mixed immigration profile - a Singapore-citizen spouse and children, and a Chinese-citizen permanent resident - plus a planned relocation to China. That combination creates planning points a single-country tool would miss entirely:
+Use these as conditional questions, not assumptions about the household:
 
-- **National Service for the son.** Mandatory for male Singapore citizens, and it cannot be avoided by relocating. It also anchors the family in Singapore until he has served, which in practice sets the earliest realistic relocation date. Treat that date as a constraint on the plan, not as something to optimise around.
-- **Two different CPF positions.** The citizen spouse's CPF is permanent and CPF LIFE continues wherever she lives. The PR spouse's CPF is contingent on holding permanent residency with a valid re-entry permit. If PR is given up on departure, CPF becomes a lump sum to manage rather than a lifetime income. This single decision determines whether the household has one lifetime income floor or one and a half.
-- **Re-entry permit renewal** while living abroad. Letting it lapse is a decision with consequences, and losing PR status changes both the CPF treatment and the option to return.
-- **The children's citizenship** is a future decision with irrevocable elements, especially given the son's service obligation. Specialist territory, and not something to solve with a calculator.
-- **Healthcare after the move.** MediShield Life and Integrated Shield cover is built for treatment in Singapore and is not a substitute for cover in China. Budget for separate health cover as a real line item, not an afterthought.
-- **Tax residency shift.** Singapore and China tax residents differently, and a Singapore-China double tax agreement applies. Confirm the position for both spouses before the move, and note that the citizen spouse's tax status may differ from the PR spouse's.
+- **Mixed citizenship or residency.** Establish each person's status separately.
+  A citizen's and a permanent resident's CPF rights can differ, especially if
+  permanent residency or a re-entry permit may lapse after departure.
+- **National service or another service obligation.** If relevant, confirm how it
+  constrains the timing of study, work, or relocation. Treat a verified
+  obligation as a dated plan constraint.
+- **Citizenship decisions for children.** These can carry irreversible
+  consequences and service obligations. Flag the question for a qualified
+  adviser rather than modelling it as a financial choice.
+- **Healthcare after a move.** Singapore schemes such as MediShield Life and
+  Integrated Shield are built around treatment in Singapore. If the household
+  may live elsewhere, ask what cover will actually travel and budget separately
+  for local cover.
+- **Tax residency and treaties.** Residency, treaty relief, and social-security
+  treatment can differ between spouses and change in a relocation year. Confirm
+  the facts for each person and plan year before computing.
 
 ## Education funding
 
-Both children are likely to attend local universities, which removes the overseas-tuition scenario that derails most family plans. Two things still need care:
+Establish the intended country, institution type, study level, and likely start
+date before projecting a cost.
 
-- **Fees depend on citizenship category.** Citizen, permanent resident, and international student rates differ materially. Since the children are citizens, they should qualify for the lowest tier, but confirm current fee levels rather than assuming.
-- **Timing collides with the relocation.** Fees fall due in the years immediately before the move, when the portfolio is being transitioned to another currency. That is precisely the money that should be held in Singapore dollars, in low-risk assets, with no currency exposure.
+- **Fees depend on citizenship and residency category.** Domestic,
+  permanent-resident, and international rates can differ materially. Confirm the
+  applicable fee schedule rather than assuming the lowest tier.
+- **Currency follows the eventual bill.** If education and a relocation are
+  close in time, match the funding currency and risk level to when the fees
+  fall due. Do not assume assets, currency, or risk capacity stay unchanged
+  through the transition.
 
 ## Household coordination
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reverse Engineer Anything"
+  short_description: "Shipped-artifact analysis with traceable evidence"
+  default_prompt: "Use $reverse-engineer-anything to analyze this artifact and tie each finding to the evidence and its limits."

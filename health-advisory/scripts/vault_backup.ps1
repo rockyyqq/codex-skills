@@ -36,7 +36,8 @@ $script:BackupTagLen     = 16
 $script:BackupHeaderLen  = 5 + 1 + 4 + $script:BackupSaltLen + $script:BackupNonceLen
 $script:BackupMinLen     = $script:BackupHeaderLen + $script:BackupTagLen
 $script:BackupMinPhrase  = 12
-$script:DefaultBackupDir  = 'D:\OneDrive\1 YUAN QI\1.1 Personal\4 AI-assistant\health-vault-backup'
+$script:DefaultBackupDir  = if ($env:HEALTH_VAULT_BACKUP_DIR) { $env:HEALTH_VAULT_BACKUP_DIR }
+                            else { Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'health-vault-backup' }
 $script:DefaultBackupName = 'hv-backup.enc'
 
 function Get-BackupKey {

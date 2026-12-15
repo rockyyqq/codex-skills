@@ -1,6 +1,6 @@
 ---
 name: wealth-advisory
-description: Build a household financial plan and the analysis behind it - retirement and multi-currency projections, portfolio risk and mandate checks, CPF/SRS relief planning, and protection and continuity review - tuned for a Singapore-based family with Greater China exposure and a possible relocation. Use for planning packs, "will the money last" questions, allocation drift, risk-limit checks, recurring monthly mandate monitoring, and Hong Kong or China exposure questions. Not for executing trades, drafting wills or legal instruments, or planning in another tax jurisdiction without replacing references/singapore-tax-and-accounts.md.
+description: Build a household financial plan and the analysis behind it - retirement and multi-currency projections, portfolio risk and mandate checks, CPF/SRS relief planning, and protection and continuity review - with a Singapore base and support for Greater China exposure and cross-border relocation. Use for planning packs, "will the money last" questions, allocation drift, risk-limit checks, recurring monthly mandate monitoring, and Hong Kong or China exposure questions. Not for executing trades, drafting wills or legal instruments, or planning in another tax jurisdiction without replacing references/singapore-tax-and-accounts.md.
 metadata:
   version: "2.0"
   reviewed: "2026-09-13"
@@ -45,7 +45,7 @@ Reliefs reduce chargeable income, so each is worth the amount multiplied by the 
 7. **Fix the tax position before the investment answer.** Run `scripts/check_params.py` first: it lists every parameter that is unverified or past its review date. Then `scripts/sg_relief.py` for the year's reliefs and `scripts/srs_drawdown.py` for the ten-year SRS schedule, including the age the member may actually withdraw from. Check the $80,000 cap before recommending any contribution, because SRS contributions and accepted CPF top-ups cannot be reversed.
 8. **Fix the assumptions before the answer.** Fill a config for the script you need. Where an assumption is unknown, record the range being tested rather than picking a midpoint.
 9. **Compute.** Scripts do the arithmetic and refuse to guess. They are not a substitute for judgement about whether the inputs are right.
-10. **Stress-test.** Run the scenarios in `references/planning-methods.md`, including the ones specific to this household - a Greater China shock, an adverse currency move at the relocation, and higher spending.
+10. **Stress-test.** Run the scenarios in `references/planning-methods.md`, including those relevant to the inputs: a regional shock, an adverse currency move around any planned relocation, and higher spending.
 11. **Assemble the deliverable.** Use `references/deliverables.md`. Every document carries its assumptions, the parameter-verification status, the tax residency and relief position, goals with dates and costs, and a statement that the household should take legal, tax or product decisions to a qualified professional. Every recommendation carries its rationale, expected benefit, risk, alternatives and assumptions beside it.
 12. **Validate before presenting.** Run `scripts/validate_deliverable.py` on the finished document. A document that fails it is missing something the household needs in order to judge the work; fix it and run it again. Do not present an unvalidated deliverable.
 13. **Restate from source before presenting.** Re-derive the headline numbers from the config files and fetched data, not from the conversation. Long sessions drift: a tax line goes missing, a holding gets counted twice, an earlier estimate quietly becomes a fact. Re-running the scripts costs a minute and catches what rereading does not. If a number in the draft cannot be traced to a file or a dated fetch, say so rather than presenting it.
@@ -60,6 +60,7 @@ The one that matters most is **escalation**: when an agreed limit conflicts with
 ## Scripts
 
 Most take a JSON config and print a markdown report; a missing required field exits 2 naming it rather than substituting a default. `check_params.py` and `validate_deliverable.py` take a file to check instead of a config, and `market_data.py` takes symbols on the command line.
+`common.py` holds their shared config loading, formatting and output helpers; it is imported by the other scripts and is not invoked directly.
 
 | Script | Use it for | Notes |
 |---|---|---|
@@ -132,7 +133,7 @@ Read only what the task needs.
 
 - `references/discovery-and-suitability.md` - what to establish before projecting, risk capacity versus tolerance, and when to escalate to a professional.
 - `references/risk-mandate.md` - turning "lower risk" into enforceable limits, the order the family risks should be handled in, and glide paths to a fixed date.
-- `references/family-continuity.md` - insurance adequacy, emergency funding, nominations, wills and guardianship, and the cross-border wrinkles for a mixed-status family.
+- `references/family-continuity.md` - insurance adequacy, emergency funding, nominations, wills and guardianship, and cross-border wrinkles for mixed-status or relocating families.
 - `references/planning-methods.md` - projection mechanics, return and inflation assumptions, withdrawal sequencing for CPF/SRS/portfolio, longevity, and the stress tests to run every time.
 - `references/singapore-tax-and-accounts.md` - what is and is not taxed in Singapore, the residency tests, resident and non-resident rates, rebates, the $80,000 relief cap, each relief's conditions, CPF and SRS mechanics including withdrawal, and the verification duty.
 - `references/greater-china-access.md` - Hong Kong and mainland access as one exposure, what each route actually owns, tax and currency by route, and the region's specific risks.

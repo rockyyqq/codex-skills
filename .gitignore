@@ -18,3 +18,7 @@ __pycache__/
 
 # Subagent-driven development scratch (ledger, briefs, review packages)
 .superpowers/
+
+# Generated wealth-advisory outputs: the skill reads and writes these as data
+wealth-advisory/**/prices.json
+wealth-advisory/**/reports/

@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:VaultRoot = if ($env:HEALTH_VAULT_ROOT) { $env:HEALTH_VAULT_ROOT }
-                    else { 'C:\Users\yuanq\Desktop\chatgpt folder\health-vault' }
+                    else { Join-Path ([Environment]::GetFolderPath('UserProfile')) 'health-vault' }
 $script:BoundaryFile = Join-Path $PSScriptRoot '..\references\boundary-and-privacy.md'
 $script:RecordFile   = Join-Path $script:VaultRoot 'records\household_health.json'
 

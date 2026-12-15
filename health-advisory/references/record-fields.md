@@ -201,16 +201,15 @@ is not established, ask before writing it down.
 
 **The right informant depends on the symptom, not on who holds the record.**
 
-- **Throat phlegm, pain, mood, how something feels** — the person. These relocate
-  when they travel. Two descriptions in this household arrived second-hand and
-  both were wrong: "sinus symptoms" was a throat problem, and an "eczema-like"
-  label came back from a summary as "urticarial". Neither informant was lying;
-  a description moving through another person changes where it points.
+- **Throat phlegm, pain, mood, how something feels** — the person. A description
+  passed through another person or a summary can change the symptom, its
+  location, or its label. That does not make the informant unreliable; it means
+  the account has moved one step away from the observation.
 - **Snoring, breathing at night, a rash on someone's back** — an observer. A
   person cannot report what happens while they are asleep, and "I don't know, I
-  was asleep" is a correct answer. Here the observer supplied the frequency, the
-  loudness, the aggravating factor, and a next-morning consequence the person
-  could never have connected to the night before.
+  was asleep" is a correct answer. An observer may be able to supply frequency,
+  severity, triggers, and next-day consequences that the person cannot observe
+  directly.
 
 So the rule is not "first-hand always wins". It is **ask whoever is in a position
 to know**, and record which it was. When a record was built from a proxy and the
@@ -222,16 +221,15 @@ the correction is itself information.
 "Severe", "quite bad", "occasionally", "a lot" are the shape of a finding with the
 content missing.
 
-One entry in this household read *"a severe allergic reaction"*. Asked what
-actually happened, it became: generalised plaques a centimetre or two across from
-head to foot, one joining the next, **no throat swelling, no breathing
-difficulty**, taken to A&E, a high-dose oral antihistamine, no injection, resolved
-in about a week.
+A label such as *"a severe allergic reaction"* does not say what happened.
+Record the observed signs, where they appeared, airway or breathing symptoms,
+what treatment was given, the response, and the timing, as reported by the
+source.
 
-**Those are different histories.** One with airway involvement is not the same as
-one without, and the adjective did not distinguish them. When a descriptor
-arrives, ask what was seen or what happened and record that. The adjective can
-stay; it cannot stand alone.
+**Those observations do not mean the same thing.** Airway involvement and a
+localised skin reaction require different histories, and an adjective does not
+distinguish them. When a descriptor arrives, ask what was seen or what happened
+and record that. The adjective can stay; it cannot stand alone.
 
 ## Preserve conflict; never average it
 
@@ -246,9 +244,9 @@ smooths a conflict has made a decision nobody asked it to make.**
 
 ## One treatment, several outcomes
 
-A treatment can work on one symptom and fail on another, in the same person at the
-same time. In this household one medicine clearly reduced snoring frequency and
-did not reduce throat phlegm.
+A treatment can work on one symptom and fail on another, in the same person at
+the same time. A medicine might reduce one target symptom while leaving another
+unchanged.
 
 Recorded as a single outcome, the finding becomes "it doesn't work much", and the
 improvement vanishes. Recorded as two, both survive — and the second is evidence

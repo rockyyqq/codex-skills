@@ -70,7 +70,8 @@ question, never a correction.
 ## The record
 
 Read `references/record-fields.md`. The vault is
-`C:\Users\yuanq\Desktop\chatgpt folder\health-vault`, outside every repository.
+`%USERPROFILE%\health-vault` by default. Set `HEALTH_VAULT_ROOT` to keep it
+elsewhere, preferably outside every repository and shared sync folder.
 
 - `scripts/vault.ps1` is the only component that touches ciphertext. It exposes
   `status` and deliberately has no command that prints record content.
@@ -105,11 +106,11 @@ Read `references/record-fields.md`. The vault is
   clinician said, and it can silently change a label. **Establish what something
   is before recording it as sourced**, and ask rather than assume: the price of
   getting this wrong is a record that overstates its own evidence.
-- **A record's gaps track who was asked, not who is unwell.** In this household
-  the two members interviewed directly had 2 and 4 gaps; the two answered for by
-  a proxy had 5 and 8. The member with the most gaps held the only clinically
-  tested finding in the household. **Never read detail as severity** — read it as
-  evidence of who was interviewed, and ask the people nobody has asked.
+- **A record's gaps track who was asked, not who is unwell.** Direct answers
+  and proxy reports produce different amounts of detail, and access to clinical
+  documents produces more still. **Never read detail as severity** — read it as
+  evidence of who was interviewed and what records were available, then ask the
+  people nobody has asked.
 - `scripts/due_report.ps1` writes the periodic review to a file and prints counts.
   It reports **OK**, **DUE** or **CANNOT JUDGE** — the third is not a pass.
 - Facts and assumption-dependent items never merge. A due screening is a fact; a
@@ -147,11 +148,13 @@ the record in memory and re-encrypts it under a passphrase
   only — and that copy must not be the **only** copy, because it dies with the
   machine the backup is meant to survive. **If the passphrase is lost the backup
   is unrecoverable**; that is the trade for not needing this Windows account.
-- The destination may be synced, since the design's working assumption is
-  encrypt-then-sync. The vault itself is never synced: checked 2026-09-18, the
-  vault sits on a Desktop that is not redirected into OneDrive.
-- OneDrive's own version history is the rotation. Because that is a Microsoft-side
-  feature, copy one container somewhere independent occasionally.
+- Backup destinations default to `%USERPROFILE%\Documents\health-vault-backup`;
+  set `HEALTH_VAULT_BACKUP_DIR` or pass `-Destination` to use another folder.
+  The destination may be synced because the container is already encrypted.
+  Keep the live vault itself outside sync roots and repositories unless the
+  household has deliberately accepted that exposure. Copy one container to an
+  independent location occasionally rather than relying on a provider's version
+  history as the only backup.
 
 ## Before any search leaves the machine
 

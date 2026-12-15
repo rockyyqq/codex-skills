@@ -94,13 +94,15 @@ when its source is not stated.
 ### Allergy
 
 **Fires on:** a test result whose grade is not recorded; a household with nasal
-symptoms in more than one member; an allergy section that is unrecorded, or that
-rests on a form wording limited to one class of allergen; a statement in the
-record that testing has never been done.
+symptoms in more than one member; a reaction whose timing, route, or symptoms
+are unclear; an allergy section that is unrecorded, or that rests on a form
+wording limited to one class of allergen; a statement in the record that testing
+has never been done.
 
 **Questions it carries:** what the existing test result showed, in its own words;
 whether testing is indicated and what it would change; whether several members'
-nasal findings should be assessed together or separately.
+findings should be assessed together or separately; what symptoms occurred and
+how soon after exposure.
 
 **Sources:** `SG-HEALTHHUB-CONDITIONS`, `INT-MEDLINEPLUS`, `INT-NICE-GUIDANCE`.
 
@@ -109,8 +111,8 @@ nasal findings should be assessed together or separately.
 **Fires on:** a skin condition whose label differs between the household's word
 and a summary's word; a skin condition reported by a proxy with no clinical
 confirmation; a recorded morphology with no biopsy, blood test or allergy
-testing; a second skin condition in the same household with a contrasting
-distribution.
+testing when its diagnosis remains uncertain; a description that omits
+distribution, duration, triggers, or response to prior treatment.
 
 **Questions it carries:** which label is the clinician's own wording; whether two
 descriptions are one condition or two; what the earlier treatment courses
@@ -120,33 +122,36 @@ changed; whether the absence of testing so far is deliberate or pending.
 
 ### ENT, and sleep where breathing at night is involved
 
-**Fires on:** nasal symptoms recorded alongside throat symptoms; snoring observed
-by someone other than the person; a night-time symptom with a next-morning
-consequence; an attribution already recorded by a doctor that names the nose.
+**Fires on:** nasal symptoms recorded alongside throat symptoms; snoring or
+night-time breathing symptoms observed by someone other than the person; a
+night-time symptom with a next-morning consequence; an attribution already
+recorded by a doctor that names the nose or upper airway.
 
 **Questions it carries:** whether the nose and throat findings are one problem or
 two; which of two conflicting descriptions the clinician wants recorded; what
-would be worth measuring at home and under what conditions, where the current
-record has no arm, position or rest before the reading.
+would be worth recording at home and under what conditions when the current
+record lacks the relevant position, timing, or observer.
 
 **Sources:** `SG-HEALTHHUB-CONDITIONS`, `INT-NICE-GUIDANCE`.
 
 ### Gastroenterology
 
-**Fires on:** an acid-suppression medication whose stated reason is a doctor's
-attribution; a symptom a doctor has attributed to reflux; a long unnamed period
-of medication in the record.
+**Fires on:** an acid-suppression medication whose stated reason is a recorded
+attribution; symptoms attributed to reflux; a long medication period whose
+dates, response, or reason have not been captured.
 
 **Questions it carries:** what the attribution was based on, and which test; how
 one medicine producing two different outcomes should be read; what from an
-unnamed period is worth recovering.
+undocumented period is worth recovering; which symptoms improved and which did
+not.
 
 **Sources:** `SG-MOH-CPG`, `INT-NICE-GUIDANCE`.
 
 ### Breast imaging review
 
-**Fires on:** a screening finding recorded as "not significant" from recollection
-because the report is not to hand; a screening entry with year precision only.
+**Fires on:** a screening finding recorded only as a summary label when the
+report is not available; a screening entry with year precision only; an
+unclear follow-up recommendation.
 
 **Questions it carries:** what the report said in its own words; what its
 findings mean for the schedule; what to fetch so the entry stops being
@@ -158,12 +163,13 @@ recollection.
 
 **Fires on:** a booked procedure with an outstanding pre-operative step; a
 pre-operative rule with a time window attached; a proxy-recorded history
-standing behind a consent form.
+standing behind a consent form; a recorded weight or medication history without
+a date.
 
-**Questions it carries:** what the window means in practice for this household;
+**Questions it carries:** what the window means in practice for this child;
 which number to call outside the clinic's stated hours, where the sheet gives
-none; whether a history nobody assessed — splinting, for example — matters to
-the operation; whether the recorded weight is still the one used on the day.
+none; whether an earlier history recorded without assessment matters to the
+operation; whether the recorded weight and medicines are current for the day.
 
 **Sources:** `SG-MOH-CPG`, `SG-HEALTHHUB-CHILD-EMERGENCY`.
 

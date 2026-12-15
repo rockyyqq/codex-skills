@@ -20,6 +20,21 @@ function Assert-True {
     if (-not $Condition) { throw $Message }
 }
 
+Check 'the default vault path is portable' {
+    $saved = $env:HEALTH_VAULT_ROOT
+    $isolated = $script:VaultRoot
+    try {
+        $env:HEALTH_VAULT_ROOT = $null
+        . (Join-Path $PSScriptRoot '..\scripts\vault.ps1')
+        $expected = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'health-vault'
+        Assert-True ($script:VaultRoot -eq $expected) "default vault path was $($script:VaultRoot)"
+    } finally {
+        $env:HEALTH_VAULT_ROOT = $saved
+        $script:VaultRoot = $isolated
+        $script:RecordFile = Join-Path $isolated 'records\household_health.json'
+    }
+}
+
 $marker = 'ZZPROBE' + [guid]::NewGuid().ToString('N')
 
 Check 'round-trip returns the record' {

@@ -27,7 +27,7 @@ household specifically wants the outside stream.
 ## The wall
 
 Five rules, and they are the reason this can be an outside stream at all. They are mirrored in
-`TradingLab\README.md`, which is the household-facing copy.
+the lab's `README.md`, which is the household-facing copy.
 
 1. **Nothing here moves a plan limit.** A limit changes only by a written decision made before the
    trade.
@@ -46,8 +46,8 @@ Five rules, and they are the reason this can be an outside stream at all. They a
    the note rather than manufacturing one.
 2. **Run the engine.** `references/lab.md` has the location, the environment, the command, the cost
    and the failure modes.
-3. **Write the note** in the format below, into `TradingLab\runs\`.
-4. **Log it before the outcome is known.** Add the row to the run log in `TradingLab\README.md` -
+3. **Write the note** in the format below, into the lab's configured `runs\` folder.
+4. **Log it before the outcome is known.** Add the row to the run log in the lab's `README.md` -
    date, tool, version, model, ticker, output file, and the decision the household took. Logging
    after the result is known destroys the only thing that makes this stream checkable. Re-read
    `references/evaluation.md` before running a batch.

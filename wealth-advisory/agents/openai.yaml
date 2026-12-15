@@ -1,4 +1,4 @@
 interface:
   display_name: "Wealth Advisory"
-  short_description: "Singapore planning, tax reliefs, protection gaps and mandate monitoring"
+  short_description: "Singapore household planning, tax reliefs and mandate checks"
   default_prompt: "Use $wealth-advisory to build a retirement projection and planning pack for a Singapore-based household."

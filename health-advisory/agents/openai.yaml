@@ -1,3 +1,4 @@
-display_name: "Health Advisory"
-short_description: "Household health questions from dated sources, and a record that is reviewed"
-default_prompt: "Answer this health question from dated sources, and tell me what it does not settle."
+interface:
+  display_name: "Health Advisory"
+  short_description: "Dated health information and a private household record"
+  default_prompt: "Use $health-advisory to answer this health question from dated sources, tell me what it does not settle, and update the private household record only where appropriate."

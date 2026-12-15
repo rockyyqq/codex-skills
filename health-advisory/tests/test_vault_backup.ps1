@@ -9,6 +9,7 @@
 $ErrorActionPreference = 'Stop'
 
 $env:HEALTH_VAULT_ROOT = Join-Path $env:TEMP ('hv-backup-' + [guid]::NewGuid().ToString('N'))
+$env:HEALTH_VAULT_BACKUP_DIR = Join-Path $env:TEMP ('hv-backup-dest-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path (Join-Path $env:HEALTH_VAULT_ROOT 'records') -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $env:HEALTH_VAULT_ROOT 'reports') -Force | Out-Null
 
@@ -25,6 +26,10 @@ function Check {
 function Assert-True {
     param([bool]$Condition, [string]$Message)
     if (-not $Condition) { throw $Message }
+}
+
+Check 'the default backup destination honors its environment override' {
+    Assert-True ($script:DefaultBackupDir -eq $env:HEALTH_VAULT_BACKUP_DIR) 'backup destination override was ignored'
 }
 
 $marker = 'ZZBACKUP' + [guid]::NewGuid().ToString('N')
@@ -197,6 +202,7 @@ Check 'a missing boundary file refuses' {
 }
 
 Remove-Item -LiteralPath $env:HEALTH_VAULT_ROOT -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $env:HEALTH_VAULT_BACKUP_DIR -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $dest -Recurse -Force -ErrorAction SilentlyContinue
 if ($script:Failures -gt 0) { Write-Host "`n$($script:Failures) check(s) failed"; exit 1 }
 Write-Host "`nall backup checks passed"; exit 0

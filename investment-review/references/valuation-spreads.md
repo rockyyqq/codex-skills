@@ -62,11 +62,11 @@ the cover is unchecked** rather than implying it from the payout.
 
 ## A worked comparison
 
-Against a 5.00% hurdle, from one week's reviews:
+An illustrative scan against a 5.00% hurdle:
 
 | | P/E | Earnings yield | Spread |
 |---|---:|---:|---:|
-| A dividend index the household holds | 8.97 | **11.15%** | **+6.15** |
+| A dividend index | 8.97 | **11.15%** | **+6.15** |
 | A peer telecom | 9.7 | 10.31% | +5.31 |
 | A large telecom | 11.3 | 8.85% | +3.85 |
 | A smaller telecom | 12.0 | 8.32% | +3.32 |
@@ -75,9 +75,10 @@ Against a 5.00% hurdle, from one week's reviews:
 | A technology index | 43.31 | 2.31% | −2.69 |
 | A semiconductor index | 73.03 | 1.37% | −3.63 |
 
-**The ranking inverted the intuitive answer.** The index the household already
-held carried the widest spread; two "growth" indices were priced below cash; and
-a five-year return chart would have ranked them in almost the opposite order.
+**The ranking inverted the intuitive answer.** The dividend index carried the
+widest spread; two "growth" indices were priced below cash; and a five-year
+return chart would have ranked them in almost the opposite order. The example
+illustrates the comparison, not a current valuation or holding.
 
 **That is why this section exists and why it is separate from the price
 reading.** The chart describes where prices have been. Only valuation says what

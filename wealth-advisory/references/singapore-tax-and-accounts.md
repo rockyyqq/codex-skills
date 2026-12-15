@@ -24,7 +24,7 @@ Anyone who does not meet these tests is a **non-resident** for that YA. Three co
 
 - **Reliefs are for residents only.** A non-resident cannot claim the personal reliefs, so relief planning has no application to a non-resident year. The relief cap and every relief below are resident-only.
 - **The rate structure changes completely.** A non-resident pays 24% flat on most income, not the progressive scale. Employment income is taxed at 15% flat or the resident progressive rates, whichever gives the higher tax. See below.
-- **Residency can change mid-plan.** It is tested each YA. A relocation, a long posting abroad, or a year split between Singapore and China can move a spouse from resident to non-resident between one year and the next, and with it the value of every relief. This household has a mixed-status profile and a possible relocation, so re-test residency at every plan year rather than assuming the current position holds.
+- **Residency can change mid-plan.** It is tested each YA. A relocation, a long posting abroad, or a year split between countries can move a spouse from resident to non-resident between one year and the next, and with it the value of every relief. Re-test residency for each person at every plan year rather than assuming the current position holds.
 
 ## Income tax
 
@@ -60,7 +60,7 @@ A personal income tax rebate has been granted in some years and not others: 60% 
 
 - **Employment income:** 15% flat, or the resident progressive rates, whichever produces the *higher* tax bill.
 - **All other income**, including rental income, pension and director's fees: 24% flat. This rate applied from YA 2024; it was 22% before that.
-- Certain income is taxed at reduced withholding rates instead. The planning-relevant entries are in the parameter file, and the ones that matter most for this household are the SRS rows: a withdrawal by a non-Singapore SRS account holder is subject to 24% withholding, reduced to 15% where the cumulative withdrawal in the calendar year does not exceed $200,000 and the holder has no other income that year.
+- Certain income is taxed at reduced withholding rates instead. The planning-relevant entries are in the parameter file. For a non-Singapore SRS account holder, the SRS rows matter at withdrawal: 24% withholding can be reduced to 15% where the cumulative withdrawal in the calendar year does not exceed $200,000 and the holder has no other income that year.
 
 Withholding tax is not necessarily the final tax. For a foreigner or PR the amount withheld is a credit against the actual liability, and any unused credit is refundable on filing.
 
@@ -142,7 +142,7 @@ Claimed automatically from CPF Board records, so the risk is not a missed claim 
 The Supplementary Retirement Scheme is voluntary, available to citizens, PRs, and foreigners, and is the main tax-relief lever for higher earners.
 
 - **Contributions are relieved** up to an annual cap: $15,300 for citizens and PRs, $35,700 for foreigners. The relief is granted automatically, based on what the operator reports.
-- **The relief requires tax residency for the YA following the contribution.** A PR or foreigner who leaves Singapore before that YA can lose the relief on contributions already made, with no refund. For this household that is a live risk on any relocation year, and it should be checked before the final contribution is made.
+- **The relief requires tax residency for the YA following the contribution.** A PR or foreigner who leaves Singapore before that YA can lose the relief on contributions already made, with no refund. Check this before any contribution in a possible relocation year.
 - **Contribute by 31 December** of the year (or the operator's earlier cut-off) for relief in the following YA.
 - **No relief where the account is suspended at 31 December**, or where the amount contributed is withdrawn in the same year. A same-year contribution and withdrawal is tested in order: contribute first and the withdrawn portion simply loses its relief; withdraw first and the withdrawal is taxed in full *and* penalised.
 - **Employer contributions are taxable remuneration** declared on Form IR8A, but the individual receives the relief for them. Do not treat an employer SRS contribution as free.
